@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MyMusic — by EpannXD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- Ambient liquid backdrop -->
+<div class="bg-ambient">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar glass">
+  <div class="brand">
+    <div class="brand-logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+    </div>
+    <div>
+      <h1>MyMusic</h1>
+      <p>by EpannXD</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-item active" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-page="search">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Cari</span>
+    </button>
+    <button class="nav-item" data-page="library">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="4" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M16 20l3-16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Playlist</span>
+    </button>
+    <button class="nav-item" data-page="lyrics">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Lirik</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="badge glass-sm">REST API · Serverless</div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+  <header class="topbar">
+    <div class="search-wrap glass-sm">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari lagu, artis, album..." autocomplete="off" />
+      <div class="suggest" id="suggestBox"></div>
+      <kbd class="search-kbd">/</kbd>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn glass-sm" id="btnTheme" title="Tema">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Views -->
+  <section class="view" id="view-home">
+    <div class="section-head"><h2>Beranda</h2><span class="hint">Pilihan untukmu</span></div>
+    <div id="homeSections" class="home-sections">
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-search">
+    <div class="section-head"><h2>Hasil Pencarian</h2><span class="hint" id="searchMeta"></span></div>
+    <div id="searchResults" class="song-list"></div>
+  </section>
+
+  <section class="view hidden" id="view-library">
+    <div class="section-head"><h2>Playlist Kamu</h2><span class="hint">Tersimpan lokal</span></div>
+    <div id="libraryList" class="song-list"></div>
+  </section>
+
+  <section class="view hidden" id="view-lyrics">
+    <div class="section-head"><h2>Lirik</h2><span class="hint" id="lyricsMeta">—</span></div>
+    <div id="lyricsStage" class="lyrics-stage glass">
+      <div class="lyrics-empty">Putar lagu untuk melihat lirik</div>
+    </div>
+  </section>
+</main>
+
+<!-- Mini Player -->
+<div class="mini glass" id="miniPlayer" hidden>
+  <div class="mini-thumb" id="miniThumb"></div>
+  <div class="mini-meta">
+    <div class="mini-title" id="miniTitle">—</div>
+    <div class="mini-artist" id="miniArtist">—</div>
+  </div>
+  <div class="mini-progress" id="miniProgress"><div class="mini-progress-fill" id="miniProgressFill"></div></div>
+  <button class="icon-btn" id="miniPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="icon-btn" id="miniNext"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8-6-8-6v12zM16 6h2v12h-2z"/></svg></button>
+  <button class="icon-btn" id="miniExpand"><svg viewBox="0 0 24 24" fill="none"><path d="M4 14l6-6 4 4 6-6M20 6h-5M20 6v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<!-- Full Player -->
+<div class="fullplayer" id="fullPlayer" hidden>
+  <div class="fp-bg" id="fpBg"></div>
+  <div class="fp-backdrop"></div>
+  <div class="fp-content">
+    <div class="fp-top">
+      <button class="icon-btn" id="fpClose"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="fp-label">Sedang diputar</div>
+      <button class="icon-btn" id="fpQueueBtn"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="fp-cover-wrap">
+      <div class="fp-cover" id="fpCover"></div>
+    </div>
+
+    <div class="fp-meta">
+      <h2 id="fpTitle">—</h2>
+      <p id="fpArtist">—</p>
+    </div>
+
+    <div class="fp-progress">
+      <input type="range" id="fpSeek" min="0" max="100" value="0" step="0.1" />
+      <div class="fp-time">
+        <span id="fpTimeCurrent">0:00</span>
+        <span id="fpTimeTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="fp-controls">
+      <button class="icon-btn" id="fpShuffle" title="Acak"><svg viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7M21 16v5h-5M14 14l7 7M3 8V3h5M10 10L3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn" id="fpPrev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8 6 8 6V6zM6 6h2v12H6z"/></svg></button>
+      <button class="fp-play" id="fpPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="icon-btn" id="fpNext"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8-6-8-6v12zM16 6h2v12h-2z"/></svg></button>
+      <button class="icon-btn" id="fpRepeat" title="Ulangi"><svg viewBox="0 0 24 24" fill="none"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="fp-bottom">
+      <button class="fp-tab active" id="fpTabLyrics">Lirik</button>
+      <button class="fp-tab" id="fpTabQueue">Antrian</button>
+    </div>
+
+    <div class="fp-panel" id="fpLyricsPanel">
+      <div class="lyrics-scroll" id="fpLyrics"></div>
+    </div>
+    <div class="fp-panel hidden" id="fpQueuePanel">
+      <div class="queue-scroll" id="fpQueue"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lyrics overlay (dedicated page uses same data) -->
+<div class="toast" id="toast"></div>
+
+<audio id="audioEl" preload="metadata"></audio>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
